@@ -6,7 +6,8 @@ on:
     branches:
       - main
     paths:
-      - 'terraform/**'
+      - 'Terraform/**'
+      - 'bootstrap/**'
       - '.github/workflows/**'
 
   pull_request:

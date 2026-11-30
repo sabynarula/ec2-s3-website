@@ -3,9 +3,23 @@ name: Terraform Destroy
 
 on:
   workflow_dispatch:
+    inputs:
+      confirm_destroy:
+        description: 'Type yes to confirm destruction of project resources'
+        required: true
+        type: choice
+        options:
+          - no
+          - yes
+        default: no
+
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   destroy:
+    if: ${{ inputs.confirm_destroy == 'yes' }}
     name: Destroy AWS Infrastructure
     runs-on: ubuntu-latest
 
@@ -20,10 +34,14 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
       - name: Terraform Initialize
         run: terraform init
-        env:
-          AWS_REGION: us-east-1
 
       - name: Terraform Destroy Plan
         run: terraform plan -destroy -out=destroy.tfplan

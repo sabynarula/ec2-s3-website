@@ -6,7 +6,6 @@ terraform {
     bucket       = "terraform-state-fe6f3d9a"
     key          = "04-ec2-s3-website/terraform.tfstate"
     region       = "us-east-1"
-    profile      = "terraform-ci"
     encrypt      = true
     use_lockfile = true
   }
@@ -25,6 +24,5 @@ terraform {
 }
 
 provider "aws" {
-  region  = "us-east-1"
-  profile = "terraform-ci"
+  region = "us-east-1"
 }

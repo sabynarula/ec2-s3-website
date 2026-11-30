@@ -40,8 +40,8 @@ data "aws_ami" "amazon_linux" {
 
 # Create private S3 bucket
 resource "aws_s3_bucket" "website" {
-  bucket = "${var.project_name}-${random_id.bucket_suffix.hex}"
-
+  bucket        = "${var.project_name}-${random_id.bucket_suffix.hex}"
+  force_destroy = true
   tags = {
     Name        = "${var.project_name}-bucket"
     Environment = var.environment
