@@ -20,7 +20,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: terraform
+        working-directory: Terraform
 
     steps:
       - name: Checkout Repository
