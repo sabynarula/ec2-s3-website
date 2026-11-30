@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   destroy:
-    if: ${{ inputs.confirm_destroy == true }}
+    
     name: Destroy AWS Infrastructure
     runs-on: ubuntu-latest
 
